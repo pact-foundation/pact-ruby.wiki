@@ -1,4 +1,4 @@
-+* [Consumer driven contract testing - Pact (.NET)](https://medium.com/@ericjwhuang/consumer-driven-contract-testing-pact-d791a3eac72a/) - Nov 2016
+* [Consumer driven contract testing - Pact (.NET)](https://medium.com/@ericjwhuang/consumer-driven-contract-testing-pact-d791a3eac72a/) - Nov 2016
 * [Consumer-driven contracts with Pact and PHP](http://www.andykelk.net/tech/consumer-driven-contracts-with-pact-and-php) - 9 Sep 2015
 * [Pacts to the rescue!](http://www.infoq.com/presentations/pact) API Days (Video) - Feb 2015
 * [Martin Fowler's Microservices resource guide](http://martinfowler.com/microservices/) - July 2015
