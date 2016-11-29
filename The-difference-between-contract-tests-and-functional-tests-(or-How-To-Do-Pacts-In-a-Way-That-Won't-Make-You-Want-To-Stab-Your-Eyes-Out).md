@@ -19,7 +19,10 @@ expected status: 400 BAD REQUEST
 > This is much nicer to allow flexibility to the provider to manage its own validation rules.  
 
 > Beth Skurrie @bethesque 08:15  
-> "What the contract is there to validate is how the server responds when rejecting a request, but not why it rejects the request." @PierreVincent exactly! @sebastijanp_twitter you're trying to make sure your consumer can handle all the responses that will come back from the provider so it doesn't blow up in production. Functional testing would be about going through the different scenarios and business rules and making sure that the responses was as per requirements - not something you want to test from the consumer side. 
+> "What the contract is there to validate is how the server responds when rejecting a request, but not why it rejects the request." @PierreVincent exactly! @sebastijanp_twitter you're trying to make sure your consumer can handle all the responses that will come back from the provider so it doesn't blow up in production. 
+
+Edit: Functional testing would be about making sure the provider was doing the right thing with a request (these tests belong in the provider codebase, and it's not the job of the consumer team to be writing them). Contract testing is about making sure your consumer team and provider team have a shared understanding of what the requests and responses will be.
+
 > As @PierreVincent says, there may be many reasons why validation fails, but what you want to test in the contract is 1) that your consumer can handle a validation failure response correctly (that's the consumer part of the pact test) and 2) that the validation failure response looks like you think it does (that's the provider verification part of the pact test).  
 
 
