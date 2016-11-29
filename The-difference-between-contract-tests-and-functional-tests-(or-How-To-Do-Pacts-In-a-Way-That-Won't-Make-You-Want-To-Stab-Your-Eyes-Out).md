@@ -27,3 +27,5 @@ Edit: Functional testing would be about making sure the provider was doing the r
 
 
 > **I guess a rule of thumb for working out whether to include a scenario or not is - if I don't include this scenario, what _bug in the consumer_ or what _misunderstanding about how the provider behaves_ might be missed. Don't think so much about exposing _bugs in the provider_.**
+
+TODO: write an example of how NOT to do it here!
