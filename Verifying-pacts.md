@@ -110,6 +110,30 @@ At some stage, you'll want to be able to run your specs one at a time while you 
 
     $ rake pact:verify PACT_DESCRIPTION="a request for something" PACT_PROVIDER_STATE="something exists"
 
+## Modifying the request with live data
+
+Some times you may need to modify the request with data that you only know at run time, like authentication data. If you can't stub the authentication in your rack app, then you can use a proxy app as follows.
+
+```ruby
+class ProxyApp
+
+  def initialize real_provider_app
+    @real_provider_app = real_provider_app
+  end
+
+  def call env
+    # modify request here
+    @real_provider_app.call(env)
+  end
+end
+
+Pact.service_provider "My Service Provider" do
+  app { ProxyApp.new(RealApp) }
+end
+```
+
+Be very careful here that you are only _changing_ existing data in the request - if you _add_ something that the consumer did not actually send in the request, then the request may fail in real life because the consumer does not know it needs to be sent.
+
 ## Verifying pacts for non-Rack apps
 
 ### Ruby apps
