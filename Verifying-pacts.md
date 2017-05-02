@@ -90,6 +90,8 @@ end
 
 ```
 
+If your pact URL includes basic auth configurations for the pact broker, these will be used to publish the verification.
+
 ## Verifying a pact at any URL using rake pact:verify:at
 
 You can verify a pact at any arbitrary local or remote URL using the `pact:verify:at` task.
