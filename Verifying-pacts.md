@@ -81,11 +81,11 @@ If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of t
 
 ```ruby
 build_number = ENV.fetch('BUILD_NUMBER','alpha')
-publish = !!ENV['BUILD_NUMBER']
+publish_flag = !!ENV['BUILD_NUMBER']
 
 Pact.service_provider "My Service Provider" do
   app_version "1.3.#{build_number}"
-  publish_verifications publish
+  publish_verifications publish_flag
 end
 
 ```
