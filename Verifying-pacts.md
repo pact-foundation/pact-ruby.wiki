@@ -77,7 +77,7 @@ To verify a pact from a URL that requires basic auth, add username and password 
 
 ## Publishing verification results to a pact broker
 
-If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of the pact broker, you can automatically publish the results of pact verifications back to the broker by setting the `app_version` and `publish_verifications` options in your service provider configuration. The recommended way to do this so that you only publish verifications from your CI is:
+If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of the pact broker, you can automatically publish the results of pact verifications back to the broker by setting the `app_version` and `publish_verification_results` options in your service provider configuration. The recommended way to do this so that you only publish verifications from your CI is:
 
 ```ruby
 # Ensure your provider application version enables you to trace back to an exact
@@ -88,7 +88,7 @@ publish_flag = !!ENV['BUILD_NUMBER']
 
 Pact.service_provider "My Service Provider" do
   app_version "1.3.#{build_number}"
-  publish_verifications publish_flag
+  publish_verification_results publish_flag
 end
 
 ```
