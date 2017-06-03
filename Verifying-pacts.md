@@ -81,9 +81,9 @@ If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of t
 
 ```ruby
 # Ensure your provider application version enables you to trace back to an exact
-# known historical state of your application codebase.
-# The easiest way to do this is to include the build number in your version.
-build_number = ENV.fetch('BUILD_NUMBER','alpha')
+# state of your provider codebase.
+# The easiest way to do this is to include the build number (or a SHA) in your version.
+build_number = ENV.fetch('BUILD_NUMBER','dev')
 publish_flag = !!ENV['BUILD_NUMBER']
 
 Pact.service_provider "My Service Provider" do
