@@ -18,6 +18,9 @@ Requests are checked on 5 parameters:
 
 When a field is not specified, any value is accepted. When a fixed value is provided, only an exact match is accepted. For flexible matching, read on.
 
+## Headers - the exception
+The only exception to "you must specify everything in the request" rule is for headers. Many frameworks and proxies specify their own headers, and adding expectations for all of these to the pact ends up being tedious and brittle. Make sure that you know which headers are important for your provider, and ensure you add them to the pact.
+
 ## Query
 When a query is specified as a string, then it will be matched exactly and order matters. However, a query can also be specified as a hash, in which case, the order of parameters does not matter. In the special case of multiple parameters having the same key, the order of these will be checked.
 
