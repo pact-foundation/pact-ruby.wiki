@@ -162,14 +162,14 @@ Be very careful here that you are only _changing_ existing data in the request -
 ## Verifying pacts for non-Rack apps
 
 ### Ruby apps
-If your app is a non-Rack Ruby app, you may be able to find a Rack adapter for it. If you can do this, then configure the `app` in the `Pact.service_provider` block to point to an instance of your adapter. Otherwise, use the [pact-provider-proxy](https://github.com/bethesque/pact-provider-proxy) gem. 
+If your app is a non-Rack Ruby app, you may be able to find a Rack adapter for it. If you can do this, then configure the `app` in the `Pact.service_provider` block to point to an instance of your adapter. Otherwise, use the [pact-provider-verifier](https://github.com/pact-foundation/pact-provider-verifier) gem. 
 
 ### JVM apps
 
 Use [pact-jvm](https://github.com/DiUS/pact-jvm).
 
 ### Other apps
-Use the [pact-provider-proxy](https://github.com/bethesque/pact-provider-proxy) gem
+Use the [pact-provider-verifier](https://github.com/pact-foundation/pact-provider-verifier) gem
 
 
 ## Configuring RSpec
