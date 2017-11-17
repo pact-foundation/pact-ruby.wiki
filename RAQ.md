@@ -2,7 +2,7 @@
 
 ### Doesn't this break HAL?
 
-Yes.
+Yes. We're working on this with the v4 generators.
 
 ### How can I run a standalone mock server?
 
