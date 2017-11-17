@@ -2,7 +2,7 @@
 
 ### Why doesn't Pact use JSON Schema?
 
-Whether you define a schema or not, you will still need a concrete example of the response to return from the mock server, and a concrete example of the request to replay against the provider. If you just used a schema, then the code would have to generate an example, and generated values are not very helpful when used in tests, nor do they give any readable, meaningful documentation. If you use a schema *and* an example, then you are duplicating effort. The schema can almost be implied from an example. The ability to specify more flexible matching like "an array of any length" that is currently missing from v1 matching will be available in v2 matching (beta is out now, see [v2 flexible matching](https://github.com/realestate-com-au/pact/wiki/v2-flexible-matching)).
+Whether you define a schema or not, you will still need a concrete example of the response to return from the mock server, and a concrete example of the request to replay against the provider. If you just used a schema, then the code would have to generate an example, and generated values are not very helpful when used in tests, nor do they give any readable, meaningful documentation. If you use a schema *and* an example, then you are duplicating effort. The schema can almost be implied from an example. The ability to specify more flexible matching like "an array of any length" that is currently missing from v1 matching will be available in v2 matching (beta is out now, see [v2 flexible matching](https://github.com/pact-foundation/pact-ruby/wiki/v2-flexible-matching)).
 
 ### Why does Pact use concrete JSON documents rather than using more flexible JSONPaths?
 
@@ -10,7 +10,7 @@ Pact was written by a team that was using microservices that had read/write REST
 
 ### Why is there no support for specifying optional attributes?
 
-Firstly, it is assumed that you have control over the provider's data (and consumer's data) when doing the verification tests. If you don't, then maybe Pact is [not the best tool for your situation](https://github.com/realestate-com-au/pact#what-is-it-good-for).
+Firstly, it is assumed that you have control over the provider's data (and consumer's data) when doing the verification tests. If you don't, then maybe Pact is [not the best tool for your situation](https://github.com/pact-foundation/pact-ruby#what-is-it-good-for).
 
 Secondly, if you think about it, if Pact supports making an assertion that element `$.body.name` may be present in a response, then you write consumer code that can handle an optional `$.body.name`, but in fact, the provider gives `$.body.firstname`, no test will ever fail to tell you that you've made an incorrect assumption. Remember that a provider may return extra data without failing the contract, but it must provide at minimum the data you expect.
 
@@ -33,7 +33,7 @@ Pact is like VCR in reverse. VCR records actual provider behaviour, and verifies
 * Well documented use cases ("Given ... a request for ... will return ...") that show exactly how a provider is being used.
 * The ability to see exactly which fields each consumer is interested in, allowing unused fields to be removed, and new fields to be added in the provider API without impacting a consumer. 
 * The ability to immediately see which consumers will be broken if a change is made to the provider API.
-* When using the [Pact Broker](https://github.com/bethesque/pact_broker), the ability to map the relationships between your services.
+* When using the [Pact Broker](https://github.com/pact-foundation/pact_broker), the ability to map the relationships between your services.
 
 ### How does Pact differ from Webmock?
 
@@ -67,7 +67,7 @@ In summary:
  * Acceptance tests, in Spock or JUnit, for testing against the provider
  * Messaging routes if you're using one
 
-Both Pact and Accurest are essentially solving the same problem. The main difference between them is that Pact generates language-neutral acceptance contracts, in the form of JSON Pactfiles. These Pactfiles can be created, or tested, by anything that implements the [Pact specification](https://github.com/pact-foundation/pact-specification), whether the code is [Ruby](https://github.com/realestate-com-au/pact), [Javascript](https://github.com/DiUS/pact-consumer-js-dsl), the [JVM](https://github.com/DiUS/pact-jvm), or any other language.
+Both Pact and Accurest are essentially solving the same problem. The main difference between them is that Pact generates language-neutral acceptance contracts, in the form of JSON Pactfiles. These Pactfiles can be created, or tested, by anything that implements the [Pact specification](https://github.com/pact-foundation/pact-specification), whether the code is [Ruby](https://github.com/pact-foundation/pact-ruby), [Javascript](https://github.com/DiUS/pact-consumer-js-dsl), the [JVM](https://github.com/DiUS/pact-jvm), or any other language.
 Accurest is very tied to Groovy on the consumer-side, and JUnit or Spock on the provider-side; there is no intermediate format. 
 As stated above, Pact also has the [Pact Broker][pact_broker] which provides autogenerated documentation, network diagrams, and enables cross testing of the production and head versions of your consumer and provider, allowing you to decouple your consumer and provider release cycles.
 
@@ -83,7 +83,7 @@ The answer to this question depends on your organisation's risk profile. There i
 
 Consumer driven contracts to some extent allows you to do away with versioning. As long as all your contract tests pass, you should be able to deploy changes without versioning the API. If you need to make a breaking change to a provider, you can do it in a multiple step process - add the new fields/endpoints to the provider and deploy. Update the consumers to use the new fields/endpoints, then deploy. Remove the old fields/endpoints from the provider and deploy. At each step of the process, all the contract tests remain green.
 
-Using a [Pact Broker](https://github.com/bethesque/pact_broker), you can tag the production version of a pact when you make a release of a consumer. Then, any changes that you make to the provider can be checked agains the production version of the pact, as well as the latest version, to ensure backward compatiblity.
+Using a [Pact Broker](https://github.com/pact-foundation/pact_broker), you can tag the production version of a pact when you make a release of a consumer. Then, any changes that you make to the provider can be checked agains the production version of the pact, as well as the latest version, to ensure backward compatiblity.
 
 If you need to support multiple versions of the provider API concurrently, then you will probably be specifying which version your consumer uses by setting a header, or using a different URL component. As these are actually different requests, the interactions can be verified in the same pact without any problems.
 
@@ -95,17 +95,17 @@ However, if you have a large and complex provider, you might decide to stub some
 
 ### How can I extend Pact for different content types?
 
-Read this: [[https://github.com/realestate-com-au/pact/wiki/How-to-extend-Pact-for-different-content-types]]
+Read this: [[https://github.com/pact-foundation/pact-ruby/wiki/How-to-extend-Pact-for-different-content-types]]
 
 ### How can I verify a pact against a non-ruby provider?
 
-You can verify a pact against any running server, regardless of language, using [pact-provider-proxy](https://github.com/bethesque/pact-provider-proxy). There is also native support for the [JVM and .net](https://github.com/realestate-com-au/pact/wiki#implementations-in-other-languages).
+You can verify a pact against any running server, regardless of language, using [pact-provider-proxy](https://github.com/pact-foundation/pact-provider-proxy). There is also native support for the [JVM and .net](https://github.com/pact-foundation/pact-ruby/wiki#implementations-in-other-languages).
 
 ### How can I create a pact for a consumer that is not Ruby/JVM/.net/Javascript?
 
 Become famous, and write a pact-consumer library yourself! Join the [pact-dev][pact-dev] Google group and have a chat to the other implementors before you start.
 
 [pacto]: https://github.com/thoughtworks/pacto
-[pact_broker]: https://github.com/bethesque/pact_broker
+[pact_broker]: https://github.com/pact-foundation/pact_broker
 [pacto_example]: http://thoughtworks.github.io/pacto/usage/
 [pact-dev]: https://groups.google.com/forum/#!forum/pact-dev
