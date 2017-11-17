@@ -1,6 +1,6 @@
 # Note 
 
-Version 2 matching has been released, see docs [here](https://github.com/realestate-com-au/pact/wiki/v2-flexible-matching)
+Version 2 matching has been released, see docs [here](https://github.com/pact-foundation/pact-ruby/wiki/v2-flexible-matching)
  
 # Regular expressions
 Sometimes you will have keys in a request or response with values that are hard to know beforehand - timestamps and generated IDs are two examples.
@@ -134,4 +134,4 @@ animal_service.given("some alligators exist").
 ```
 
 
-[pact-provider-proxy]: https://github.com/bethesque/pact-provider-proxy
+[pact-provider-proxy]: https://github.com/pact-foundation/pact-provider-proxy
