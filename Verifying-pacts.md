@@ -142,10 +142,11 @@ class ProxyApp
   end
 
   def call env
-    # modify request (env) here
-    # See http://www.rubydoc.info/github/rack/rack/file/SPEC for contents of the ENV
+    # Modify request hash (env) here
+    # See http://www.rubydoc.info/github/rack/rack/file/SPEC for contents of the env
+    # To see the env contents in the console while you run the verification, do a `puts env`
     response = @real_provider_app.call(env)
-    # modify response here. 
+    # Modify response here
     # A rack response is a 3 item array in the format [status, headers_hash, body_iterable]
     # eg. [200, {"Content-Type" => "text/plain"}, ["Hello world"]]
     response
