@@ -24,7 +24,6 @@ Welcome to the pact wiki!
 * [Best practices](Best-practices)
 * [Sharing pacts between consumer and provider](Sharing-pacts-between-consumer-and-provider)
 * [Using pact where the consumer team is different from the provider team](Using-pact-where-the-consumer-team-is-different-from-the-provider-team)
-* [Testing with pact diagram](Testing with pact.png)
 
 ## Implementations in other languages
 
