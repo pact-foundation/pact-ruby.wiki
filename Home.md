@@ -12,6 +12,7 @@ Welcome to the pact wiki!
 * [[Matching gotchas]] - things you should know about how Pact works that might cause problems if you don't understand them.
 * [Provider states](Provider-states)
 * [[Creating pacts]]
+* [[Sharing pacts]]
 * [[Verifying pacts]]
 * [[Configuration]]
 * [[Understanding Request Matching]]
