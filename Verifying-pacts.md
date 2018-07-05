@@ -78,10 +78,10 @@ To verify a pact from a URL that requires basic auth, add username and password 
 ### Fetching pacts from a pact broker
 
 ```ruby
-   honours_pacts_from_pact_broker do
-     pact_broker_base_url 'http://...', {username: '...', password: '...'}
-     consumer_version_tags [{name: 'tag-name', all: false, fallback: 'fallback-tag-name'}]
-   end
+  honours_pacts_from_pact_broker do
+    pact_broker_base_url 'http://...', {username: '...', password: '...'}
+    consumer_version_tags [{name: 'tag-name', all: false, fallback: 'fallback-tag-name'}]
+  end
 ```
 
 ## Publishing verification results to a pact broker
