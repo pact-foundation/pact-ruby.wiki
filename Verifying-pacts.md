@@ -79,9 +79,8 @@ To verify a pact from a URL that requires basic auth, add username and password 
 
 ```ruby
    honours_pacts_from_pact_broker do
-     pact_broker_base_url 'https://nib.pact.dius.com.au', { username: ENV['PACT_USERNAME'], 
-                                                            password: ENV['PACT_PASSWORD']}
-     consumer_version_tags [{name: ENV['BRANCH'], all: false, fallback: "master"}]
+     pact_broker_base_url 'http://...', {username: '...', password: '...'}
+     consumer_version_tags [{name: 'tag-name', all: false, fallback: 'fallback-tag-name'}]
    end
 ```
 
