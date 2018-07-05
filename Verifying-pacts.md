@@ -75,6 +75,16 @@ To verify a pact from a URL that requires basic auth, add username and password 
   pact_uri 'http://...', {username: '...', password: '...'}
 ```
 
+### Fetching pacts from a pact broker
+
+```ruby
+   honours_pacts_from_pact_broker do
+     pact_broker_base_url 'https://nib.pact.dius.com.au', { username: ENV['PACT_USERNAME'], 
+                                                            password: ENV['PACT_PASSWORD']}
+     consumer_version_tags [{name: ENV['BRANCH'], all: false, fallback: "master"}]
+   end
+```
+
 ## Publishing verification results to a pact broker
 
 If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of the pact broker, you can automatically publish the results of pact verifications back to the broker by setting the `app_version` and `publish_verification_results` options in your service provider configuration. The recommended way to do this so that you only publish verifications from your CI is:
