@@ -6,4 +6,4 @@ If you use Pact to test a public API, the only way to set up the right provider 
 
 If this is still a better situation for you than integration testing, or using another gem like VCR, then go for it!
 
-[provider-states]: https://github.com/realestate-com-au/pact/wiki/Provider-states
+[provider-states]: https://github.com/pact-foundation/pact-ruby/wiki/Provider-states
