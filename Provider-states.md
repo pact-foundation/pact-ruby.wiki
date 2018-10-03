@@ -126,6 +126,16 @@ Pact.tear_down do
 end
 ```
 
+### Provider state params
+
+In Pact specification v3 and later, multiple provider states may be defined for an interaction, and each provider state has params, as well as a name. If you are verifying a v3 pact, and you are using version 1.36.0 or later of the pact gem, you can access the provider state params via the block arguments in the set up or tear down code.
+
+```ruby
+  set_up |params| do
+    Alligator.new(name: params.fetch('name')).save!
+  end
+```
+
 ### Testing error responses
 
 It is important to test how your client will handle error responses.
