@@ -10,6 +10,7 @@ Configure your Rack application to be started by Pact, and tell it what port to 
 Pact.service_consumer "My Consumer" do
   app your_rack_app
   port 8001
+  host "..." #optional, defaults to localhost
   has_pact_with "My Provider" do
     ...
   end
