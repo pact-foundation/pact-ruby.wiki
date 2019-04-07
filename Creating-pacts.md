@@ -4,7 +4,7 @@ Follow the instructions in the [README](https://github.com/pact-foundation/pact-
 
 ### Configuration of the pact creation
 
-This code would typically go in the `pact_helper.rb`, which would be required by the files that contain the RSpec pact specs.
+This code would typically go in the `pact_helper.rb`, which would be required by the files that contain the RSpec Pact specs.
 
 ```ruby
 Pact.service_consumer "consumer name" do
