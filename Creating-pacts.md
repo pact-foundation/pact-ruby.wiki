@@ -16,6 +16,7 @@ Pact.service_consumer "consumer name" do
   end
 end
 ```
+
 ## With Capybara
 
 Configure your Rack application to be started by Pact, and tell it what port to run on.
