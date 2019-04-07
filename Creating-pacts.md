@@ -1,6 +1,6 @@
 ## With RSpec
 
-Follow the instructions in the [README](https://github.com/realestate-com-au/pact), this is the default behaviour.
+Follow the instructions in the [README](https://github.com/pact-foundation/pact-ruby), this is the default behaviour.
 
 ## With Capybara
 
