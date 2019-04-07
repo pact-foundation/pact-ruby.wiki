@@ -4,7 +4,7 @@ Follow the instructions in the [README](https://github.com/pact-foundation/pact-
 
 ### Configuration of the pact creation
 
-```
+```ruby
 Pact.service_consumer "consumer name" do
   has_pact_with "provider name" do
     mock_service :provider_name do
