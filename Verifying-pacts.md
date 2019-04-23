@@ -82,12 +82,16 @@ To verify pacts with the specific tag(s):
 ```ruby
   honours_pacts_from_pact_broker do
     # Base URL of pact broker is mandatory
-    # {basic auth username and password} are optional parameters
+    # basic auth username and password are optional parameters
     pact_broker_base_url 'http://...', {username: '...', password: '...'}
 
     # Array of tags to fetch pacts. 
+    # Simple config - a list of tag names
+    consumer_version_tags ['dev', 'prod']
+
+    # Advanced configuration
     # name: name of the tag
-    # all: it takes the boolean value true|false. Defaults to false.
+    # all: it takes the boolean value true|false. Optional. Defaults to false.
     #      To fetch all the pacts for a tag, set it to true. 
     #      To fetch only the latest pact, set it to false.
     # fallback: In case, the tag does not exist, it will fetch pacts for the fallback-tag. This is an optional 
