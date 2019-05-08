@@ -102,14 +102,16 @@ To verify pacts with the specific tag(s):
 
 ## Publishing verification results to a pact broker
 
-If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of the pact broker, you can automatically publish the results of pact verifications back to the broker by setting the `app_version` and `publish_verification_results` options in your service provider configuration. The recommended way to do this so that you only publish verifications from your CI is:
+If you are using version 1.11.0 or later of the pact gem and 2.0.0 or later of the Pact Broker, you can automatically publish the results of pact verifications back to the broker by setting the `app_version` and `publish_verification_results` options in your service provider configuration.
+
+You should only publish verification results from your CI server, not from your local development machine. The recommended way to do this is to detect an environment variable that will only be present on your CI server, like `BUILD_NUMBER` or `TRAVIS`, or to set an explicit variable like `PUBLISH_VERIFICATIONS`.
 
 ```ruby
 # Ensure your provider application version enables you to trace back to an exact
 # state of your provider codebase.
 # The easiest way to do this is to include the build number (or a SHA) in your version.
 build_number = ENV.fetch('BUILD_NUMBER','dev')
-publish_flag = !!ENV['BUILD_NUMBER']
+publish_flag = ENV['PUBLISH_VERIFICATIONS'] == "true"
 
 Pact.service_provider "My Service Provider" do
   app_version "1.3.#{build_number}"
