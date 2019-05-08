@@ -85,8 +85,9 @@ To verify pacts with the specific tag(s):
     # basic auth username and password are optional parameters
     pact_broker_base_url 'http://...', {username: '...', password: '...'}
 
-    # Array of tags to fetch pacts. 
+    # Optionally specify the consumer version tags for the pacts you want to verify
     # Simple config - a list of tag names
+    # This will verify the latest pact with the tag `dev` and the latest pact with the tag `prod`
     consumer_version_tags ['dev', 'prod']
 
     # Advanced configuration
