@@ -69,11 +69,19 @@ end
 
 ### With basic auth
 
-To verify a pact from a URL that requires basic auth, add username and password options:
+To verify a pact from a URL that requires basic auth, add username and password parameters:
 
 ```ruby
   pact_uri 'http://...', {username: '...', password: '...'}
 ```
+### With a bearer token
+
+To verify a pact from a URL that requires a bearer token, add the token parameter:
+
+```ruby
+  pact_uri 'http://...', {token: '...'}
+```
+
 
 ### Fetching pacts from a pact broker
 
@@ -82,8 +90,8 @@ To verify pacts with the specific tag(s):
 ```ruby
   honours_pacts_from_pact_broker do
     # Base URL of pact broker is mandatory
-    # basic auth username and password are optional parameters
-    pact_broker_base_url 'http://...', {username: '...', password: '...'}
+    # basic auth username/password and token are optional parameters
+    pact_broker_base_url 'http://...', {username: '...', password: '...', token: '...'}
 
     # Optionally specify the consumer version tags for the pacts you want to verify
     # Simple config - a list of tag names
