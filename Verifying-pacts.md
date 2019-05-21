@@ -160,6 +160,8 @@ end
 
 With basic auth, set the environment variables `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD`, or use the basic auth URL format, `http://username:password@pactbroker.yourdomain/...`.
 
+With bearer token auth, set the environment variable `PACT_BROKER_TOKEN`.
+
 ## Verifying one interaction at a time
 
 At some stage, you'll want to be able to run your specs one at a time while you implement each feature. At the bottom of the failed pact:verify output you will see the commands to rerun each failed interaction individually. A command to run just one interaction will look like this:
